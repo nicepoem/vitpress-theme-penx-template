@@ -49,8 +49,8 @@ pnpm docs:preview  # 预览构建产物
 若只要主题、不要本模板站点，可在任意 VitePress 项目中安装主题仓：
 
 ```bash
-pnpm add -D vitepress@2.0.0-alpha.21
-pnpm add -D github:nicepoem/vitepress-theme-penx#main
+pnpm add -D vitepress@2.0.0-alpha.21 vue@3.5.47
+pnpm add -D github:nicepoem/vitepress-theme-penx#v0.2.1
 ```
 
 主题说明见 [`packages/vitepress-theme-penx/README.md`](./packages/vitepress-theme-penx/README.md)。

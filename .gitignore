@@ -3,5 +3,6 @@ node_modules
 .vitepress/cache
 .vitepress/build-log.txt
 node_modules/.vite-temp
+.publish-theme
 *.local
 .DS_Store

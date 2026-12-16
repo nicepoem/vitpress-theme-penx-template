@@ -19,7 +19,7 @@ export type PenxConfig = UserConfig & {
  * - 私密页自动 search:false / noscript（见 penxPrivate）
  * - 站点可覆盖任意 UserConfig 字段
  */
-export function definePenxConfig(config: PenxConfig = {}) {
+export function definePenxConfig(config: PenxConfig = {}): UserConfig {
   const { penxSidebar, markdown, vite, themeConfig, transformPageData, ...rest } = config
   const sidebarOption = penxSidebar ?? defaultSidebarOption
   const baseVite = createViteConfig(sidebarOption)
@@ -61,7 +61,7 @@ export function definePenxConfig(config: PenxConfig = {}) {
         ...(vite?.plugins ?? []),
       ],
     },
-  } satisfies UserConfig
+  }
 }
 
 export { markdown } from './markdown.ts'
