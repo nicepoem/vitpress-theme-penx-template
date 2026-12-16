@@ -1,0 +1,23 @@
+{
+  "name": "penx-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Penx theme docs site + monorepo",
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "scripts": {
+    "preinstall": "node -e \"const ua=process.env.npm_config_user_agent||'';if(!ua.includes('pnpm')){console.error('请使用 pnpm：pnpm install');process.exit(1)}\"",
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "2.0.0-alpha.21",
+    "vitepress-theme-penx": "workspace:*",
+    "vue": "3.5.47"
+  },
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=9"
+  }
+}

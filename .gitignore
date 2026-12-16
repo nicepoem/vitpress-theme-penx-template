@@ -1,0 +1,7 @@
+node_modules
+.vitepress/dist
+.vitepress/cache
+.vitepress/build-log.txt
+node_modules/.vite-temp
+*.local
+.DS_Store
