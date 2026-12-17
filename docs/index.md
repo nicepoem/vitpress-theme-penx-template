@@ -14,17 +14,23 @@ hero:
       link: /guide/getting-started
 
 features:
-  - title: 文档阅读体验
+  - icon: '<span class="penx-home-icon" data-icon="reading" aria-hidden="true"></span>'
+    title: 文档阅读体验
     details: 面包屑、文章元信息、侧栏折叠、返回顶部与阅读进度
-  - title: 内容增强
+  - icon: '<span class="penx-home-icon" data-icon="content" aria-hidden="true"></span>'
+    title: 内容增强
     details: Infographic、时间轴、Mac 风格代码块、图片放大预览
-  - title: 站点页面
+  - icon: '<span class="penx-home-icon" data-icon="pages" aria-hidden="true"></span>'
+    title: 站点页面
     details: 归档、标签、分类、友链与关于页，配置即可使用
-  - title: 主题增强
+  - icon: '<span class="penx-home-icon" data-icon="theme" aria-hidden="true"></span>'
+    title: 主题增强
     details: 布局加宽、主题色切换、中文页脚备案与运行时长
-  - title: 开箱中文
+  - icon: '<span class="penx-home-icon" data-icon="i18n" aria-hidden="true"></span>'
+    title: 开箱中文
     details: 导航、外观、容器标题与 404 文案均已中文化
-  - title: 专注写作
+  - icon: '<span class="penx-home-icon" data-icon="write" aria-hidden="true"></span>'
+    title: 专注写作
     details: 按目录写 Markdown，侧边栏自动生成，少改配置
 ---
 

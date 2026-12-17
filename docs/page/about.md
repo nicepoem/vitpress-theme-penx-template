@@ -10,7 +10,7 @@ outline: deep
 
 # 关于
 
-VitPress 是一套可复用的 **VitePress 文档站模板**，主题基于 [vitepress-theme-penx](https://github.com/nicepoem/vitepress-theme-penx)（Penx）。
+本站是一套可复用的 **VitePress 文档站模板**，主题基于 [vitepress-theme-penx](https://github.com/nicepoem/vitepress-theme-penx)（Penx）。
 
 ## 适合做什么
 

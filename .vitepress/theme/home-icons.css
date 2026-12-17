@@ -1,0 +1,45 @@
+/**
+ * 首页 features：Iconify (solar) 实心图标，mask 着色，无底框
+ */
+.VPHomeFeatures .VPFeature .icon {
+  background-color: transparent !important;
+  width: auto !important;
+  height: auto !important;
+  margin-bottom: 0.75rem !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  justify-content: flex-start !important;
+}
+
+.VPFeature .penx-home-icon {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: var(--vp-c-brand-1);
+  -webkit-mask: var(--penx-home-icon) center / contain no-repeat;
+  mask: var(--penx-home-icon) center / contain no-repeat;
+}
+
+.VPFeature .penx-home-icon[data-icon='reading'] {
+  --penx-home-icon: url('/icons/home/reading.svg');
+}
+
+.VPFeature .penx-home-icon[data-icon='content'] {
+  --penx-home-icon: url('/icons/home/content.svg');
+}
+
+.VPFeature .penx-home-icon[data-icon='pages'] {
+  --penx-home-icon: url('/icons/home/pages.svg');
+}
+
+.VPFeature .penx-home-icon[data-icon='theme'] {
+  --penx-home-icon: url('/icons/home/theme.svg');
+}
+
+.VPFeature .penx-home-icon[data-icon='i18n'] {
+  --penx-home-icon: url('/icons/home/i18n.svg');
+}
+
+.VPFeature .penx-home-icon[data-icon='write'] {
+  --penx-home-icon: url('/icons/home/write.svg');
+}

@@ -50,7 +50,7 @@ pnpm docs:preview  # 预览构建产物
 
 ```bash
 pnpm add -D vitepress@2.0.0-alpha.21 vue@3.5.47
-pnpm add -D github:nicepoem/vitepress-theme-penx#v0.2.1
+pnpm add -D github:nicepoem/vitepress-theme-penx#v0.2.2
 ```
 
 Penx 与 VitePress 须按兼容矩阵成对安装；维护者升级清单见 [`docs/theme/13.versioning.md`](./docs/theme/13.versioning.md)。主题说明见 [`packages/vitepress-theme-penx/README.md`](./packages/vitepress-theme-penx/README.md)。
