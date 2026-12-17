@@ -14,7 +14,6 @@ date: 2026-03-15
 | --- | --- |
 | 自动侧边栏 | 按目录扫描生成，支持序号排序 |
 | 本地搜索 | VitePress 内置 minisearch，中文 UI（`themeConfig.search` 可覆盖） |
-| 私密文章 | 登录门禁；见 [登录页](/page/login) · [私密示例](/examples/private) |
 | 面包屑 + 文章信息 | 顶栏左侧路径，右侧作者 / 日期 / 字数等 |
 | 代码组图标 | pnpm / npm / yarn / bun 等 |
 | Infographic | AntV 信息图 |
@@ -51,7 +50,6 @@ export default {
 - [归档 / 标签 / 时间轴](/theme/08.pages)
 - [布局与阅读](/theme/09.layout)
 - [页脚与友链](/theme/11.friends-footer)
-- [私密文章](/theme/12.private)
 
 > [!WARNING]
 > Penx 面向 VitePress `2.0.0-alpha.21`。布局模式与侧栏折叠依赖默认主题 DOM；升级 `vitepress` 或 Penx 后，请在本地做一次侧栏折叠、主题色切换与首页冒烟验证。

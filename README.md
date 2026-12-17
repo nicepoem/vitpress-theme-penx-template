@@ -21,12 +21,12 @@ vitpress-theme-penx-template/
     index.md
     guide/
     theme/                      # 主题能力说明
-    examples/                   # 语法 / 私密示例
-    page/                       # 归档 / 标签 / 友链 / 登录预览等
+    examples/                   # 语法示例
+    page/                       # 归档 / 标签 / 友链 / 关于等
     public/
   .vitepress/
     config.ts                   # 配置入口
-    config/                     # 导航、社交、页脚、私密等
+    config/                     # 导航、社交、页脚等
     theme/index.ts              # 扩展 Penx 主题
   packages/vitepress-theme-penx # 主题源码（本模板 monorepo 内联）
   package.json
@@ -50,7 +50,7 @@ pnpm docs:preview  # 预览构建产物
 
 ```bash
 pnpm add -D vitepress@2.0.0-alpha.21 vue@3.5.47
-pnpm add -D github:nicepoem/vitepress-theme-penx#v0.2.3
+pnpm add -D github:nicepoem/vitepress-theme-penx#v0.3.0
 ```
 
 Penx 与 VitePress 须按兼容矩阵成对安装；维护者升级清单见 [`docs/theme/13.versioning.md`](./docs/theme/13.versioning.md)。主题说明见 [`packages/vitepress-theme-penx/README.md`](./packages/vitepress-theme-penx/README.md)。

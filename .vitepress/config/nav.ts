@@ -13,7 +13,6 @@ export const nav: DefaultTheme.NavItem[] = [
       { text: '标签', link: '/page/tags' },
       { text: '分类', link: '/page/categories' },
       { text: '友链', link: '/page/friends' },
-      { text: '登录页', link: '/page/login' },
       { text: '关于', link: '/page/about' },
     ],
   },
@@ -22,7 +21,6 @@ export const nav: DefaultTheme.NavItem[] = [
     items: [
       { text: 'Markdown', link: '/examples/markdown' },
       { text: 'Markdown 全量', link: '/examples/markdown-full' },
-      { text: '私密文章', link: '/examples/private' },
     ],
   },
 ]

@@ -10,7 +10,7 @@ export const author = {
 export const articleMeta = {
   showAuthor: true,
   showCreateDate: true,
-  showUpdateDate: true,
+  showUpdateDate: false,
   showWordCount: true,
   showReadingTime: true,
 }
