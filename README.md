@@ -65,3 +65,11 @@ pnpm add -D vitepress-theme-penx@0.4.1 vitepress@2.0.0-alpha.21 vue@3.5.47
 ## License
 
 MIT
+
+## 本地联调主题开发版
+
+默认安装使用 npm 正式版。在本机的 .vitepress/penx.local 中写入主题源码目录（相对 .vitepress 的路径，例如 `../../vitepress-theme-penx`），在主题目录安装依赖后运行模板的 `pnpm docs:dev`。顶栏显示本地主题版本，首页“体验自动侧栏”可查看排序演示。这个本地路径文件由 Git 忽略。
+
+联调时，组件和样式从主题 src 加载。修改已有的 config 下 TypeScript 文件或 package.json 会触发重新构建并重启服务。新增配置文件或安装新依赖后请重新启动预览。每次开发主题功能都在模板中同步更新对应示例，验证页面效果和生产构建。
+
+临时使用正式版可在启动命令前设置环境变量 `PENX_STABLE=1`。移除本地路径文件并重启即可长期恢复正式版。模板依赖及锁文件保留 npm 正式版。

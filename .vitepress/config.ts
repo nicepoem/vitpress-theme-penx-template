@@ -1,4 +1,5 @@
-import { definePenxConfig } from 'vitepress-theme-penx/config'
+import { previewTheme } from './config/preview.ts'
+const { definePenxConfig, preview, version } = await previewTheme()
 import { articleMeta, author } from './config/article.ts'
 import { docFooter, penxFooter } from './config/footer.ts'
 import { penxFriends } from './config/friends.ts'
@@ -19,7 +20,9 @@ const labelsByDirectory: Record<string, string> = { examples: '示例', page: '�
 
 export default definePenxConfig({
   ...site,
+  vite: preview,
   penxSidebar: {
+    collapsed: false,
     sidebarResolved(data) {
       if (!Array.isArray(data))
         return data
@@ -29,8 +32,9 @@ export default definePenxConfig({
   themeConfig: {
     breadcrumb: { labels: labelsByDirectory, showCurrentName: true },
     logo,
+    siteTitle: preview ? 'Penx · ' + version : site.title,
     nav,
-    // sidebar 由 vitepress-plugin-sidebar-resolve 按目录注入
+    // sidebar 由 Penx 按目录生成
     socialLinks,
     penxFooter,
     penxFriends,

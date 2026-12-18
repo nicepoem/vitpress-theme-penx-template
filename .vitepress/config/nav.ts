@@ -17,6 +17,7 @@ export const nav: DefaultTheme.NavItem[] = [
   {
     text: '示例',
     items: [
+      { text: '自动侧栏', link: '/examples/sidebar' },
       { text: 'Markdown', link: '/examples/markdown' },
       { text: 'Markdown 全量', link: '/examples/markdown-full' },
     ],
