@@ -22,7 +22,7 @@ outline: deep
 
 - VitePress
 - Vue 3
-- pnpm workspace（主题包在 `packages/vitepress-theme-penx`）
+- [Penx 主题](https://www.npmjs.com/package/vitepress-theme-penx)（通过 pnpm 安装）
 
 ## 作者
 
@@ -30,6 +30,6 @@ outline: deep
 
 ## 相关链接
 
-- [快速开始](/guide/getting-started)
-- [主题能力](/guide/theme)
+- [Markdown 写作示例](/examples/markdown)
+- [完整示例](/examples/markdown-full)
 - [友情链接](/page/friends)

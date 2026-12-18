@@ -1,12 +1,10 @@
-packages:
-  - 'packages/*'
-
-onlyBuiltDependencies:
-  - esbuild
-
+# pnpm 12 安装权限，仅允许 esbuild 执行安装脚本。
 allowBuilds:
   esbuild: true
 
+minimumReleaseAgeExclude:
+  - vitepress-theme-penx@0.4.1
+
 peerDependencyRules:
   allowedVersions:
-    vitepress: 2.0.0-alpha.21
+    "vitepress-plugin-sidebar-resolve@1.2.3>vitepress": "2.0.0-alpha.21"

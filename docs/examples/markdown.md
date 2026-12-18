@@ -131,4 +131,4 @@ bun add vitepress-plugin-group-icons
 
 完整 Markdown 扩展列表请查看 [官方文档](https://vitepress.dev/guide/markdown)。
 
-本模板更完整的语法样例（基础 + VitePress 扩展 + Infographic）见 [Markdown 全量示例](/examples/markdown-full)。
+更多基础语法与 VitePress 扩展用法见 [Markdown 全量示例](/examples/markdown-full)。

@@ -3,13 +3,11 @@ import type { DefaultTheme } from 'vitepress'
 /** 顶部导航：按需增删项或下拉分组 */
 export const nav: DefaultTheme.NavItem[] = [
   { text: '首页', link: '/' },
-  { text: '指南', link: '/guide/' },
-  { text: '主题能力', link: '/guide/theme' },
+  { text: '文章归档', link: '/page/archive' },
   {
     text: '页面',
     items: [
       { text: '时间轴', link: '/page/timeline' },
-      { text: '归档', link: '/page/archive' },
       { text: '标签', link: '/page/tags' },
       { text: '分类', link: '/page/categories' },
       { text: '友链', link: '/page/friends' },

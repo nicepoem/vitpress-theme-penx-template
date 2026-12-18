@@ -10,9 +10,13 @@ export const penxFooter = {
 
   message:
     '基于 <a href="https://vitepress.dev/" target="_blank" rel="noreferrer">VitePress</a>'
-    + ' · 主题 <a href="https://github.com/nicepoem/vitepress-theme-penx" target="_blank" rel="noreferrer">Penx</a>'
-    + ' · <a href="/page/about">关于</a>'
-    + ' · <a href="/page/friends">友链</a>',
+    + ' · 主题 <a href="https://github.com/nicepoem/vitepress-theme-penx" target="_blank" rel="noreferrer">Penx</a>',
+
+  /** 站内链接由 VitePress 处理 base 和 cleanUrls */
+  links: [
+    { text: '关于', link: '/page/about' },
+    { text: '友链', link: '/page/friends' },
+  ],
 
   badges: [
     {
@@ -53,7 +57,7 @@ export const penxFooter = {
   startDate: '2026-03-15',
   showRuntime: true,
 
-  copyright: 'Copyright © 2026 Penx · VitPress Docs',
+  copyright: 'Copyright © 2026 Penx · VitePress Docs',
 }
 
 /** 文档页上一篇 / 下一篇文案（与站点页脚无关） */

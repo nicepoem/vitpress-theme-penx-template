@@ -128,7 +128,7 @@ Markdown 支持表格；可用 `:---` / `:---:` / `---:` 控制左/中/右对齐
 
 ## Markdown 进阶技巧
 
-### 1. LaTeX 公式：完美展示数学表达式
+### LaTeX 数学公式
 
 Markdown 允许嵌入 LaTeX 语法展示数学公式（本模板已开启 `math: true`）：
 
@@ -165,35 +165,6 @@ $$
 
 > [!TIP]
 > 公式由 MathJax 渲染。更多写法见 [MathJax 文档](https://docs.mathjax.org/)。
-
-### 2. Infographic 信息图：可视化数据
-本模板集成了 Infographic 预览插件：
-
-```infographic
-infographic list-row-horizontal-icon-arrow
-data
-  title 客户增长引擎
-  desc 多渠道触达与复购提升
-  items
-    - label 线索获取
-      value 18.6
-      desc 渠道投放与内容获客
-      icon rocket-launch
-    - label 转化提效
-      value 12.4
-      desc 线索评分与自动跟进
-      icon progress-check
-    - label 复购提升
-      value 9.8
-      desc 会员体系与权益运营
-      icon account-sync
-    - label 口碑传播
-      value 6.2
-      desc 社群激励与推荐裂变
-      icon account-group
-```
-
-> 更多用法，参见：[AntV Infographic Gallery](https://infographic.antv.vision/gallery)。
 
 ## VitePress 扩展
 
@@ -407,4 +378,3 @@ console.log(greet())
 
 - [VitePress Markdown 扩展（官方）](https://vitepress.dev/guide/markdown)
 - [本仓库 Markdown 扩展示例](/examples/markdown)
-- [AntV Infographic Gallery](https://infographic.antv.vision/gallery)

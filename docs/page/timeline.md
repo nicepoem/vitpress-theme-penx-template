@@ -16,7 +16,7 @@ aside: false
 
 使用 `::: timeline 时间标题` 书写垂直时间轴，中间可写任意 Markdown。
 
-## Penx / VitPress 演进
+## Penx / VitePress 演进
 
 ::: timeline 2026-03-16
 - 接入 **时间轴** Markdown 语法（`::: timeline`）
@@ -38,7 +38,7 @@ aside: false
 
 ::: timeline 起步
 - 基于 VitePress 默认主题扩展为 **Penx**
-- 自动侧栏、Infographic、中文界面
+- 自动侧栏与中文界面
 :::
 
 ## 写法
@@ -46,7 +46,7 @@ aside: false
 ````md
 ::: timeline 2026-03-16
 - 事件一
-- 事件二，支持 **加粗**、[链接](/guide/)
+- 事件二，支持 **加粗**、[链接](/examples/markdown)
 :::
 
 ::: timeline 更早

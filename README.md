@@ -6,6 +6,8 @@ VitePress + [Penx](https://github.com/nicepoem/vitepress-theme-penx) 主题模�
 
 ## 快速开始
 
+使用 Node.js 22.12 或更高版本，建议 Node.js 24 和 pnpm 12.11.2。
+
 ```bash
 git clone https://github.com/nicepoem/vitpress-theme-penx-template.git
 cd vitpress-theme-penx-template
@@ -19,8 +21,7 @@ pnpm docs:dev
 vitpress-theme-penx-template/
   docs/                         # 站点内容（你主要改这里）
     index.md
-    guide/
-    theme/                      # 主题能力说明
+    .data/                      # 构建时收集归档、标签和分类
     examples/                   # 语法示例
     page/                       # 归档 / 标签 / 友链 / 关于等
     public/
@@ -28,9 +29,9 @@ vitpress-theme-penx-template/
     config.ts                   # 配置入口
     config/                     # 导航、社交、页脚等
     theme/index.ts              # 扩展 Penx 主题
-  packages/vitepress-theme-penx # 主题源码（本模板 monorepo 内联）
   package.json
-  pnpm-workspace.yaml
+  pnpm-lock.yaml
+  pnpm-workspace.yaml           # pnpm 安装权限与依赖兼容配置
 ```
 
 新增文档：在 `docs` 下建文件夹或 `.md`，侧边栏会自动生成。导航 / 社交 / 页脚等改 `.vitepress/config/` 下对应文件。
@@ -42,18 +43,24 @@ pnpm install
 pnpm docs:dev      # 本地预览
 pnpm docs:build    # 构建
 pnpm docs:preview  # 预览构建产物
+pnpm test          # 根目录和子目录两套站点回归
 ```
+
+## 性能与功能开关
+
+在[站点配置](./.vitepress/config.ts)的 `themeConfig.penx` 下调整图片预览、滚动条、返回顶部、侧栏折叠和主题增强。启用图片预览后，只有正文包含可预览图片的页面才会加载预览脚本。
+
+新增或删除文章后，请同步更新首页按钮、导航和正文链接。`pnpm docs:build` 会检查 Markdown 死链。
 
 ## 单独使用主题包
 
-若只要主题、不要本模板站点，可在任意 VitePress 项目中安装主题仓：
+模板通过 [npm](https://www.npmjs.com/package/vitepress-theme-penx) 安装 Penx。其他项目可安装相同版本组合。
 
 ```bash
-pnpm add -D vitepress@2.0.0-alpha.21 vue@3.5.47
-pnpm add -D github:nicepoem/vitepress-theme-penx#v0.3.1
+pnpm add -D vitepress-theme-penx@0.4.1 vitepress@2.0.0-alpha.21 vue@3.5.47
 ```
 
-Penx 与 VitePress 须按兼容矩阵成对安装；维护者升级清单见 [`docs/theme/13.versioning.md`](./docs/theme/13.versioning.md)。主题说明见 [`packages/vitepress-theme-penx/README.md`](./packages/vitepress-theme-penx/README.md)。
+升级前请核对[主题兼容矩阵](https://github.com/nicepoem/vitepress-theme-penx#兼容矩阵)。
 
 ## License
 

@@ -1,4 +1,5 @@
 import { createContentLoader } from 'vitepress'
+import { articleMeta } from '../../.vitepress/config/article.ts'
 
 export interface ArchiveItem {
   title: string
@@ -15,20 +16,25 @@ export interface ArchiveItem {
 declare const data: ArchiveItem[]
 export { data }
 
-function pad(n: number) {
-  return n < 10 ? `0${n}` : String(n)
-}
+// 静态构建和浏览器使用固定时区，避免元旦文章因构建机时区变成上一年。
+const archiveDate = new Intl.DateTimeFormat('sv-SE', {
+  dateStyle: 'short',
+  timeZone: (articleMeta as { timeZone?: string }).timeZone ?? 'Asia/Shanghai',
+})
 
 function formatDate(input: unknown): { date: string, dateTime: number } {
   if (input == null || input === '')
     return { date: '', dateTime: 0 }
 
-  const d = input instanceof Date ? input : new Date(String(input))
+  const d = input instanceof Date ? input : new Date(typeof input === 'number' ? input : String(input))
   if (Number.isNaN(d.getTime()))
     return { date: String(input), dateTime: 0 }
 
+  const calendarDate = typeof input === 'string'
+    ? /^(\d{4}-\d{2}-\d{2})(?:[T ]\d{2}:\d{2}(?::\d{2})?)?$/.exec(input)?.[1]
+    : undefined
   return {
-    date: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+    date: calendarDate ?? archiveDate.format(d),
     dateTime: d.getTime(),
   }
 }
@@ -93,17 +99,13 @@ function resolveIcon(frontmatter: Record<string, unknown>): string {
   return typeof raw === 'string' ? raw.trim() : ''
 }
 
-function normalizeUrl(url: string) {
-  return url.replace(/\.html$/, '').replace(/\/index$/, '/') || '/'
-}
-
 /** 扫描 docs 下全部 Markdown，生成归档数据 */
 export default createContentLoader('**/*.md', {
   includeSrc: true,
   transform(rawData): ArchiveItem[] {
     return rawData
       .filter((page) => {
-        const url = normalizeUrl(page.url)
+        const url = page.url.replace(/\.html$/, '')
         const fm = page.frontmatter || {}
         if (fm.layout === 'home')
           return false
@@ -115,9 +117,10 @@ export default createContentLoader('**/*.md', {
         return true
       })
       .map((page) => {
-        const url = normalizeUrl(page.url)
+        // createContentLoader 已按 cleanUrls 生成目标路径，保留 .html 后缀。
+        const url = page.url
         const fm = page.frontmatter || {}
-        const { date, dateTime } = formatDate(fm.date ?? fm.createDate ?? fm.createTime)
+        const { date, dateTime } = formatDate(fm.date ?? fm.createTime ?? fm.createDate)
         return {
           title: resolveTitle(page.src, fm, url),
           url,

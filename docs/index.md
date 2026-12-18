@@ -7,11 +7,11 @@ hero:
   tagline: 中文界面 · 归档标签 · 布局与主题色增强 · 开箱即用
   actions:
     - theme: brand
-      text: 了解主题能力
-      link: /guide/theme
+      text: 查看完整示例
+      link: /examples/markdown-full
     - theme: alt
-      text: 快速开始
-      link: /guide/getting-started
+      text: 浏览文章
+      link: /page/archive
 
 features:
   - icon: '<span class="penx-home-icon" data-icon="reading" aria-hidden="true"></span>'
@@ -19,7 +19,7 @@ features:
     details: 面包屑、文章元信息、侧栏折叠、返回顶部与阅读进度
   - icon: '<span class="penx-home-icon" data-icon="content" aria-hidden="true"></span>'
     title: 内容增强
-    details: Infographic、时间轴、Mac 风格代码块、图片放大预览
+    details: 数学公式、时间轴、Mac 风格代码块、图片放大预览
   - icon: '<span class="penx-home-icon" data-icon="pages" aria-hidden="true"></span>'
     title: 站点页面
     details: 归档、标签、分类、友链与关于页，配置即可使用
@@ -36,7 +36,7 @@ features:
 
 ## 快速体验
 
-- [主题能力说明](/guide/theme)
+- [关于本站](/page/about)
 - [时间轴](/page/timeline) · [归档](/page/archive) · [标签](/page/tags)
 - [Markdown 示例](/examples/markdown)
 
