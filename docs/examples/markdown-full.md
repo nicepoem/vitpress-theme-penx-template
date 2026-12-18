@@ -1,4 +1,5 @@
 ---
+description: 对照源码与渲染效果，学习表格、公式和自定义容器。
 categories: [示例]
 tags: [Markdown, 示例]
 date: 2026-03-14

@@ -16,7 +16,7 @@ import { socialLinks } from './config/social.ts'
  * - sidebar → 默认按 docs/ 目录自动生成，一般无需手写
  * - 使用 penxSidebar 自定义分组，配置为 false 可关闭自动侧栏
  */
-const labelsByDirectory: Record<string, string> = { examples: '示例', page: '站点' }
+const labelsByDirectory: Record<string, string> = { examples: '示例', 'examples/sorting': '排序演示', page: '站点' }
 
 export default definePenxConfig({
   ...site,

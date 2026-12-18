@@ -7,8 +7,8 @@ hero:
   tagline: 中文界面 · 归档标签 · 布局与主题色增强 · 开箱即用
   actions:
     - theme: brand
-      text: 体验自动侧栏
-      link: /examples/sidebar
+      text: 浏览示例目录
+      link: /examples/
     - theme: alt
       text: 浏览文章
       link: /page/archive

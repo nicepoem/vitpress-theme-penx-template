@@ -1,4 +1,7 @@
 ---
+description: 两篇同序号的文章，演示如何保留并排列相同序号的条目。
+catalog: true
+articleMeta: false
 title: 排序演示
 archive: false
 ---

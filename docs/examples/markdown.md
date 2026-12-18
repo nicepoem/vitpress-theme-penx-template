@@ -1,4 +1,5 @@
 ---
+description: 体验代码高亮、行号、代码组和自定义提示框。
 categories: [示例]
 tags: [Markdown, 示例]
 date: 2026-03-14

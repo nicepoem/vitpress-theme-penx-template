@@ -1,4 +1,5 @@
 ---
+description: 了解目录分组、排序优先级和文章隐藏规则。
 title: 自动侧栏
 sidebarSort: 0
 archive: false
