@@ -3,6 +3,7 @@
 export const site = {
   /** Markdown 内容目录（相对仓库根） */
   srcDir: 'docs',
+  // 语言代码会影响页面语言标记和日期的本地化显示。
   lang: 'zh-CN',
   title: 'Penx',
   description: 'Penx — VitePress 主题扩展演示站',
@@ -15,6 +16,7 @@ export const site = {
 /** 顶栏标题旁 logo（文件放在 docs/public） */
 export const logo = {
   src: '/logo.png',
+  // 图片无法显示时使用的替代文本。
   alt: 'Penx',
 } as const
 

@@ -10,11 +10,12 @@
     "test": "node --test tests/penx.test.mjs",
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
-    "docs:preview": "vitepress preview"
+    "docs:preview": "vitepress preview",
+    "traffic": "penx-traffic"
   },
   "devDependencies": {
     "vitepress": "2.0.0-alpha.21",
-    "vitepress-theme-penx": "0.4.1",
+    "vitepress-theme-penx": "0.5.0",
     "vue": "3.5.47"
   },
   "engines": {

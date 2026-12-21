@@ -1,18 +1,19 @@
-import { previewTheme } from './config/preview.ts'
-const { definePenxConfig, preview, version } = await previewTheme()
+/** 站点入口。导航、文章和页脚在 config 下分开维护，博客首页配置见 blog.ts。 */
+import { previewTheme } from './node/preview.ts'
 import { articleMeta, author } from './config/article.ts'
 import { docFooter, penxFooter } from './config/footer.ts'
 import { penxFriends } from './config/friends.ts'
 import { labels } from './config/labels.ts'
-import { nav } from './config/nav.ts'
-import { notFound } from './config/notFound.ts'
-import { outline } from './config/outline.ts'
+import { nav, socialLinks } from './config/nav.ts'
 import { logo, site } from './config/site.ts'
-import { socialLinks } from './config/social.ts'
+import { blog } from './config/blog.ts'
+
+// 开发版会返回本地别名和版本号，正式版沿用站点标题。
+const { definePenxConfig, preview, version } = await previewTheme()
 
 /**
  * 站点配置入口（用户主要改 .vitepress/config/*）
- * - nav / social / footer / labels … → 各独立文件
+ * - nav / footer / labels … → 各独立文件
  * - sidebar → 默认按 docs/ 目录自动生成，一般无需手写
  * - 使用 penxSidebar 自定义分组，配置为 false 可关闭自动侧栏
  */
@@ -22,14 +23,17 @@ export default definePenxConfig({
   ...site,
   vite: preview,
   penxSidebar: {
+    // false 表示首次打开目录时展开分组。
     collapsed: false,
     sidebarResolved(data) {
       if (!Array.isArray(data))
         return data
+      // 只替换显示名称，原有链接和子目录保持不变。
       return data.map(item => ({ ...item, text: labelsByDirectory[item.text] ?? item.text }))
     },
   },
   themeConfig: {
+    penxBlog: blog,
     breadcrumb: { labels: labelsByDirectory, showCurrentName: true },
     logo,
     siteTitle: preview ? 'Penx · ' + version : site.title,
@@ -39,9 +43,7 @@ export default definePenxConfig({
     penxFooter,
     penxFriends,
     docFooter,
-    outline,
     ...labels,
-    notFound,
     author,
     articleMeta,
   },

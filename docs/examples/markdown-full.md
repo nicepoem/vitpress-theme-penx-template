@@ -96,8 +96,46 @@ Markdown 中的段落就是一行接一行的文本。要创建新段落，只�
 - **行内代码**：用反引号包裹，如 `code`。
 - **代码块**：用三个反引号包裹，并指定语言，如：
 
-```js
-console.log('Hello, VitPress!')
+```java
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+        System.out.println("Hello, VitPress!");
+    }
+}
 ```
 
 本模板默认开启行号（`markdown.lineNumbers: true`）。更丰富的 Shiki 能力见下文「VitePress 扩展」。

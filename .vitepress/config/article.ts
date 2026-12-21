@@ -1,16 +1,13 @@
-/**
- * Penx 文章顶栏：默认作者 + 元信息开关
- * 单页可用 frontmatter 覆盖 author / date，或关闭 breadcrumb / articleMeta
- */
 export const author = {
-  name: 'nicepoem',
+  // 作者卡片
+  name: '新一',
   link: 'https://github.com/nicepoem',
 }
 
 export const articleMeta = {
-  showAuthor: true,
-  showCreateDate: true,
-  showUpdateDate: false,
-  showWordCount: true,
-  showReadingTime: true,
+  showAuthor: true, // 显示作者
+  showCreateDate: true, // 显示发布时间
+  showUpdateDate: false, // 不显示更新时间
+  showWordCount: true, // 显示字数
+  showReadingTime: true, // 显示阅读时间
 }

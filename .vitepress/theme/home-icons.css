@@ -1,3 +1,4 @@
+/* 默认首页的特性图标，博客轮播不使用这些规则。 */
 /**
  * 首页 features：Iconify (solar) 实心图标，mask 着色，无底框
  */
@@ -11,6 +12,7 @@
   justify-content: flex-start !important;
 }
 
+/* 自定义图标单独处理，避免改变默认特性卡片的外框。 */
 .VPFeature .penx-home-icon {
   display: block;
   width: 1.75rem;

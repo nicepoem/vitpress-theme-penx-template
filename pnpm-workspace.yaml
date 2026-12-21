@@ -2,9 +2,6 @@
 allowBuilds:
   esbuild: true
 
+# 仅为模板锁定的主题版本豁免发布时间限制。
 minimumReleaseAgeExclude:
-  - vitepress-theme-penx@0.4.1
-
-peerDependencyRules:
-  allowedVersions:
-    "vitepress-plugin-sidebar-resolve@1.2.3>vitepress": "2.0.0-alpha.21"
+  - vitepress-theme-penx@0.5.0-alpha.3 || 0.5.0

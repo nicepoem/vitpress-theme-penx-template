@@ -1,6 +1,7 @@
+/** 模板集成测试。验证配置覆盖以及不同部署路径下的生产构建。 */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { gzipSync } from 'node:zlib'
@@ -31,15 +32,13 @@ for (const { base, cleanUrls, customScrollbar } of [
   { base: '/', cleanUrls: true, customScrollbar: true },
   { base: '/penx/', cleanUrls: false, customScrollbar: false },
 ]) {
+  // 根据 cleanUrls 推导预期链接，覆盖带 .html 的部署方式。
   const suffix = cleanUrls ? '' : '.html'
   test(`生产构建 ${base}，cleanUrls=${cleanUrls}`, () => {
     const site = join('.vitepress/cache', base === '/' ? 'test-default' : 'test-subpath')
     const dist = join(site, '.vitepress/dist')
     mkdirSync(join(site, '.vitepress/theme'), { recursive: true })
-    mkdirSync(join(site, 'docs/.data'), { recursive: true })
-    mkdirSync(join(site, '.vitepress/config'), { recursive: true })
-    copyFileSync('docs/.data/archive.data.ts', join(site, 'docs/.data/archive.data.ts'))
-    writeFileSync(join(site, '.vitepress/config/article.ts'), 'export const articleMeta = {}')
+    mkdirSync(join(site, 'docs'), { recursive: true })
     writeFileSync(join(site, '.vitepress/theme/index.ts'), `
       import Penx from 'vitepress-theme-penx'
       import 'vitepress-theme-penx/style.css'
@@ -56,12 +55,14 @@ for (const { base, cleanUrls, customScrollbar } of [
       import { definePenxConfig } from 'vitepress-theme-penx/config'
       export default definePenxConfig({
         penxHostname: 'https://docs.example.org',
+        srcExclude: ['excluded.md'],
         srcDir: 'docs', base: '${base}', cleanUrls: ${cleanUrls},
         markdown: {
           lineNumbers: false,
           config(md) { md.renderer.rules.strong_open = () => '<strong class="custom">' },
         },
         themeConfig: {
+          penxBlog: {},
           penx: { customScrollbar: ${customScrollbar} },
           penxFooter: { startDate: '2026-01-01', links: [{ text: '测试', link: '/article' }] },
           sidebar: { '/': [{ text: '文章', link: '/article' }] },
@@ -71,12 +72,8 @@ for (const { base, cleanUrls, customScrollbar } of [
     writeFileSync(join(site, 'docs/index.md'), `---
 layout: home
 ---
-<script setup>
-import { data } from './.data/archive.data'
-</script>
-
-<PenxArchive :items="data" />
-<PenxTaxonomy :items="data" />
+<PenxPosts mode="archive" />
+<PenxPosts mode="tags" />
 `)
     writeFileSync(join(site, 'docs/article.md'), [
       '---', 'date: 2026-01-01', 'tags: [测试]', '---', '# 文章', '', '正文摘要。', '',
@@ -86,6 +83,8 @@ import { data } from './.data/archive.data'
     writeFileSync(join(site, 'docs/other.md'), [
       '---', 'tags: [测试]', 'description: 自定义简介', '---', '# 推荐内容', '', '自动摘要不应覆盖手写简介。',
     ].join('\n'))
+    writeFileSync(join(site, 'docs/draft.md'), '---\ndraft: true\n---\n# DraftMarker')
+    writeFileSync(join(site, 'docs/excluded.md'), '# ExcludedMarker')
     writeFileSync(join(site, 'docs/count.md'), [
       '---', 'archive: false', '---', 'hello world '.repeat(350), '',
       '```txt', 'ignored code block', '```',
@@ -116,11 +115,11 @@ const items = Array.from({ length: 25 }, (_, index) => ({
     const home = read('index.html')
     const article = read('article.html')
     assert.match(home, /penx-site-footer__runtime/)
-    assert.doesNotMatch(home, /本站已运行/)
+    assert.doesNotMatch(home, /本站已运行|DraftMarker|ExcludedMarker/)
     assert.equal(home.includes('penx-scrollbars'), customScrollbar)
-    assert.equal(home.match(/class="penx-archive__card"/g)?.length, 4)
+    assert.equal(home.match(/class="penx-archive__card"/g)?.length, 2)
     const path = base + 'article' + suffix
-    const cards = [...home.matchAll(/<a [^>]*class="penx-archive__card"[^>]*>/g)]
+    const cards = [...home.matchAll(/<a [^>]*class="(?:penx-archive__card|card)"[^>]*>/g)]
     for (const name of ['article', 'other'])
       assert.equal(cards.filter(([tag]) => tag.includes('href="' + base + name + suffix + '"')).length, 2)
     assert.ok(home.split('penx-site-footer__message')[1].includes(`href="${path}"`))
@@ -129,8 +128,7 @@ const items = Array.from({ length: 25 }, (_, index) => ({
     assert.ok(article.includes('rel="canonical" href="https://docs.example.org' + path + '"'))
     assert.ok(read('sitemap.xml').includes('docs.example.org'))
     assert.ok(read('other.html').includes('name="description" content="自定义简介"'))
-    assert.ok(article.includes('class="penx-related"'))
-    assert.ok(article.includes('href="' + base + 'other' + suffix + '"'))
+    assert.doesNotMatch(article, /penx-related|penxRelated|相关文章/)
     assert.match(article, /CUSTOM_BEFORE/)
     assert.match(article, /CUSTOM_AFTER/)
     assert.match(article, /penx-article-meta/)
@@ -139,7 +137,7 @@ const items = Array.from({ length: 25 }, (_, index) => ({
     const many = read('many.html')
     assert.equal(many.match(/class="penx-archive__card"/g)?.length, 24)
     assert.match(many, /penx-archive__pager/)
-    assert.match(many, /penx-archive__search/)
+    assert.doesNotMatch(many, /penx-archive__search/)
     assert.doesNotMatch(home, /penx-archive__pager|penx-archive__search/)
     assert.equal(article.match(/<input type="checkbox"/g)?.length, 4)
     assert.match(article, /<mark>高亮<\/mark>/)

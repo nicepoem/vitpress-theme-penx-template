@@ -9,8 +9,4 @@ aside: false
 pageClass: penx-archive-page
 ---
 
-<script setup>
-import { data as posts } from '../.data/archive.data'
-</script>
-
-<PenxArchive :items="posts" />
+<PenxPosts mode="archive" />

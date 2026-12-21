@@ -1,0 +1,52 @@
+/** 博客首页专用设置。文章路径从站点根目录开始，不含部署前缀。 */
+import type { PenxBlogOptions } from 'vitepress-theme-penx/config'
+
+export const blog: PenxBlogOptions = {
+  links: { about: '/page/about', tags: '/page/tags', categories: '/page/categories' },
+  // 只在博客额外展示这些示例，归档仍遵循 archive: false。
+  include: ['/examples/sidebar', '/examples/sorting/', '/examples/sorting/01.links', '/examples/sorting/01.notes'],
+  categories: {
+    '/examples/sidebar': '文档指南',
+    '/examples/sorting/': '文档指南',
+    '/examples/sorting/01.links': '文档指南',
+    '/examples/sorting/01.notes': '文档指南',
+    '/examples/markdown': 'Markdown',
+    '/examples/markdown-full': 'Markdown',
+  },
+  defaultView: 'covers', // 已保存的访客选择优先
+  profileBio: '记录写作、代码与日常。',
+  showSiteInfo: true, // 日历下方的站点信息卡片，上线日期沿用 footer.ts 的 startDate
+  // 全站计数接口。留空可关闭计数并隐藏 PV、UV。生产部署说明见 README。
+  trafficUrl: '/api/penx-traffic',
+  carousel: {
+    // manual 按 articles 的顺序展示，popular 按浏览量从高到低展示。
+    mode: 'manual',
+    interval: 5000, // 毫秒，0 表示默认暂停
+    limit: 3, // 热门文章数量
+    // 可填 '/views.json'（放在 docs/public 下）或允许跨域的公开接口。
+    // 返回格式 { "/posts/spring-mountain": 128, "/examples/sidebar": 96 }
+    // 无可用统计时依次使用文章 frontmatter 的 views 数值、手动选文。
+    // 此配置会发送到浏览器，请勿填写私密令牌。
+    viewsUrl: '',
+    articles: [
+      '/examples/sidebar',
+      '/posts/spring-mountain',
+      '/posts/night-beacon',
+    ],
+  },
+  // 右侧最多两篇，自动跳过与轮播重复的文章。
+  sideArticles: [
+    '/examples/markdown',
+    '/examples/markdown-full'
+  ],
+  // 无封面时让内置插画跟随文章，不受热门排序影响。
+  scenes: {
+    '/examples/sidebar': 'train',
+    '/posts/spring-mountain': 'mountain',
+    '/posts/night-beacon': 'beacon',
+  },
+  // 按路径覆盖文章封面，留空时优先读取文章 frontmatter 的 cover。
+  covers: {
+    // '/posts/spring-mountain': '/images/mountain.webp',
+  },
+}

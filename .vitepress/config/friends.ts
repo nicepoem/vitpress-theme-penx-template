@@ -4,6 +4,7 @@
  */
 export const penxFriends = [
   {
+    // 按数组顺序展示。新增站点时复制这一项，省略 avatar 可使用名称首字作为头像。
     name: 'VitePress',
     link: 'https://vitepress.dev/',
     avatar: 'https://vitepress.dev/vitepress-logo-mini.svg',
