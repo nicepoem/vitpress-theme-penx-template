@@ -3,21 +3,26 @@ import type { PenxBlogOptions } from 'vitepress-theme-penx/config'
 
 export const blog: PenxBlogOptions = {
   links: { about: '/page/about', tags: '/page/tags', categories: '/page/categories' },
+  defaultHome: 'blog', // 首屏与 SSR 默认博客；访客选择优先
   // 只在博客额外展示这些示例，归档仍遵循 archive: false。
   include: ['/examples/sidebar', '/examples/sorting/', '/examples/sorting/01.links', '/examples/sorting/01.notes'],
+  // 分类覆盖仅针对会出现在博客流中的路径（include 或默认可归档文）。
   categories: {
     '/examples/sidebar': '文档指南',
     '/examples/sorting/': '文档指南',
     '/examples/sorting/01.links': '文档指南',
     '/examples/sorting/01.notes': '文档指南',
-    '/examples/markdown': 'Markdown',
-    '/examples/markdown-full': 'Markdown',
   },
   defaultView: 'covers', // 已保存的访客选择优先
   profileBio: '记录写作、代码与日常。',
-  showSiteInfo: true, // 日历下方的站点信息卡片，上线日期沿用 footer.ts 的 startDate
-  // 全站计数接口。留空可关闭计数并隐藏 PV、UV。生产部署说明见 README。
-  trafficUrl: '/api/penx-traffic',
+  // 演示站显式开启侧栏装饰；企业站可省略（主题默认关闭日历与站点信息）。
+  showCalendar: true,
+  showSiteInfo: true, // 上线日期沿用 footer.ts 的 startDate
+  // profileAvatar: 'none', // 或 '/avatar.png'；默认内置插画
+  // 纯静态部署请保持空字符串，侧栏不请求计数。需要 PV/UV 时再改为 '/api/penx-traffic' 并运行 pnpm traffic。
+  trafficUrl: '',
+  // 构建产出 rss.xml（需在 site 配置中填写 penxHostname）。演示站可按需打开。
+  // rss: true,
   carousel: {
     // manual 按 articles 的顺序展示，popular 按浏览量从高到低展示。
     mode: 'manual',
@@ -37,7 +42,7 @@ export const blog: PenxBlogOptions = {
   // 右侧最多两篇，自动跳过与轮播重复的文章。
   sideArticles: [
     '/examples/markdown',
-    '/examples/markdown-full'
+    '/examples/markdown-full',
   ],
   // 无封面时让内置插画跟随文章，不受热门排序影响。
   scenes: {

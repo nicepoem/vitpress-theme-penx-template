@@ -1,0 +1,127 @@
+---
+title: 博客使用
+sidebarSort: 4
+archive: false
+description: 启用博客首页、轮播、归档与文章字段约定。
+---
+
+# 博客使用
+
+在 `themeConfig` 中设置 `penxBlog` 为对象即可启用内置博客。未写的字段使用主题默认值；仅需默认行为时可写 `penxBlog: {}`。
+
+## 启用与首页风格
+
+```ts
+// .vitepress/config/blog.ts（本模板拆分写法）
+export const blog = {
+  defaultHome: 'blog', // 或 'docs'；访客切换写入 localStorage 并优先
+  defaultView: 'covers', // 'covers' | 'list'
+  profileBio: '一句话介绍',
+  links: {
+    about: '/page/about',
+    tags: '/page/tags',
+    categories: '/page/categories',
+  },
+}
+```
+
+- 默认仍是文档首页；设 `defaultHome: 'blog'` 让 SSR / 首访直接显示博客
+- 顶栏主题增强面板可在文档首页与博客首页间切换
+- 站点已自定义 `blog-home` 插槽时，插槽优先于内置首页
+
+## 文章如何进入列表
+
+主题读取 Markdown 的 `date`、`categories`、`tags`、`cover`、`description`、`author`。
+
+收录规则：
+
+1. 普通文档默认进入归档 / 博客流
+2. `layout: page` 默认不收录；需要时可设 `archive: true`
+3. `archive: false` 不进入归档；可用 `penxBlog.include` 仅加入博客首页
+4. `draft: true` 始终排除（且默认不构建 HTML）
+5. 404 不进入列表
+
+路径在 `include` / 轮播 / 分类覆盖中会统一去掉 `.html`、尾斜杠和 `/index`。
+
+## 轮播与侧栏精选
+
+```ts
+carousel: {
+  mode: 'manual', // 或 'popular'
+  interval: 5000,
+  limit: 3,
+  articles: ['/posts/spring-mountain', '/posts/night-beacon'],
+  // viewsUrl: '/views.json', // popular 模式可选
+},
+sideArticles: ['/examples/markdown', '/examples/markdown-full'],
+```
+
+- `manual`：按 `articles` 顺序
+- `popular`：按浏览量；无统计时回退 frontmatter `views` 或手动选文
+- `sideArticles` 最多两篇，自动跳过与轮播重复的路径
+
+## 封面与插画
+
+优先级：`penxBlog.covers[path]` → frontmatter `cover` → 内置场景插画（`scenes`）。
+
+```ts
+scenes: {
+  '/posts/spring-mountain': 'mountain', // 'train' | 'mountain' | 'beacon'
+},
+covers: {
+  // '/posts/xxx': '/images/cover.webp',
+},
+```
+
+## 侧栏装饰（可选）
+
+| 字段 | 默认 | 说明 |
+| --- | --- | --- |
+| `showSiteInfo` | `false` | 运行天数、发文统计等 |
+| `showCalendar` | `false` | 装饰日历 |
+| `profileAvatar` | `'default'` | `'none'` 或图片路径 |
+| `trafficUrl` | 空 | 同源 PV/UV 接口；纯静态请留空 |
+
+演示站可显式打开日历与站点信息；企业站建议保持关闭。
+
+## 归档 / 标签 / 分类页
+
+本模板页面示例：
+
+```md
+---
+layout: page
+archive: false
+sidebar: false
+aside: false
+pageClass: penx-archive-page
+---
+
+<PenxPosts mode="archive" />
+```
+
+`mode` 可选 `archive` | `tags` | `categories`。筛选参数 `?year=` / `?tag=` / `?category=` 客户端生效；分组超过 24 篇时分页。
+
+## RSS 与结构化数据
+
+```ts
+definePenxConfig({
+  penxHostname: 'https://docs.example.org',
+  themeConfig: {
+    penxBlog: {
+      rss: true, // 或 { path: 'rss.xml', limit: 50 }
+      jsonLd: true,
+    },
+  },
+})
+```
+
+单页可设 `jsonLd: false` 关闭 JSON-LD。
+
+## 访问统计（可选）
+
+1. `trafficUrl: '/api/penx-traffic'`
+2. 部署同域反代到 `penx-traffic` 进程（`pnpm traffic`）
+3. 环境变量：`PENX_TRAFFIC_PORT` / `PENX_TRAFFIC_FILE` / `PENX_TRAFFIC_PATH`
+
+开发环境可按 `base` 挂载内存计数。UV 依赖第一方 Cookie，换浏览器会重复计数。

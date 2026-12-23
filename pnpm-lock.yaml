@@ -170,8 +170,8 @@ importers:
         specifier: 2.0.0-alpha.21
         version: 2.0.0-alpha.21(markdown-it-mathjax3@4.3.2)(postcss@8.5.35)
       vitepress-theme-penx:
-        specifier: 0.5.0
-        version: 0.5.0(vite@8.4.4)(vitepress@2.0.0-alpha.21(markdown-it-mathjax3@4.3.2)(postcss@8.5.35))(vue@3.5.47)
+        specifier: file:../vitepress-theme-penx
+        version: file:../vitepress-theme-penx(vite@8.4.4)(vitepress@2.0.0-alpha.21(markdown-it-mathjax3@4.3.2)(postcss@8.5.35))(vue@3.5.47)
       vue:
         specifier: 3.5.47
         version: 3.5.47
@@ -963,8 +963,8 @@ packages:
       vite:
         optional: true
 
-  vitepress-theme-penx@0.5.0:
-    resolution: {integrity: sha512-CppnKTlNorXPrb+Ka4qZik4tZ2XDJcEqoIefo5p8Yzz7OReu2mTxC8Ncrhy4nbqJxLTYrkbCzdsadPHVaIHx7w==}
+  vitepress-theme-penx@file:../vitepress-theme-penx:
+    resolution: {directory: ../vitepress-theme-penx, type: directory}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -1717,7 +1717,7 @@ snapshots:
     optionalDependencies:
       vite: 8.4.4
 
-  vitepress-theme-penx@0.5.0(vite@8.4.4)(vitepress@2.0.0-alpha.21(markdown-it-mathjax3@4.3.2)(postcss@8.5.35))(vue@3.5.47):
+  vitepress-theme-penx@file:../vitepress-theme-penx(vite@8.4.4)(vitepress@2.0.0-alpha.21(markdown-it-mathjax3@4.3.2)(postcss@8.5.35))(vue@3.5.47):
     dependencies:
       '@iconify/vue': 5.0.6(vue@3.5.47)
       markdown-it-container: 4.0.0

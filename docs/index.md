@@ -7,11 +7,11 @@ hero:
   tagline: 中文界面 · 归档标签 · 布局与主题色增强 · 开箱即用
   actions:
     - theme: brand
-      text: 浏览示例目录
-      link: /examples/
+      text: 快速开始
+      link: /guide/quickstart
     - theme: alt
-      text: 浏览文章
-      link: /page/archive
+      text: 配置参考
+      link: /config/
 
 features:
   - icon: '<span class="penx-home-icon" data-icon="reading" aria-hidden="true"></span>'
@@ -36,8 +36,8 @@ features:
 
 ## 快速体验
 
-- [关于本站](/page/about)
-- [时间轴](/page/timeline) · [归档](/page/archive) · [标签](/page/tags)
+- [指南](/guide/) · [配置](/config/) · [开发](/develop/)
+- [关于本站](/page/about) · [归档](/page/archive) · [标签](/page/tags)
 - [Markdown 示例](/examples/markdown)
 
 ## 技术栈

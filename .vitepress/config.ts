@@ -17,11 +17,20 @@ const { definePenxConfig, preview, version } = await previewTheme()
  * - sidebar → 默认按 docs/ 目录自动生成，一般无需手写
  * - 使用 penxSidebar 自定义分组，配置为 false 可关闭自动侧栏
  */
-const labelsByDirectory: Record<string, string> = { examples: '示例', 'examples/sorting': '排序演示', page: '站点' }
+const labelsByDirectory: Record<string, string> = {
+  guide: '指南',
+  config: '配置',
+  develop: '开发',
+  examples: '示例',
+  'examples/sorting': '排序演示',
+  page: '站点',
+}
 
 export default definePenxConfig({
   ...site,
-  vite: preview,
+  vite: {
+    ...preview,
+  },
   penxSidebar: {
     // false 表示首次打开目录时展开分组。
     collapsed: false,
@@ -35,6 +44,16 @@ export default definePenxConfig({
   themeConfig: {
     penxBlog: blog,
     breadcrumb: { labels: labelsByDirectory, showCurrentName: true },
+    // 功能开关默认开启。企业文档站可设 codeChrome: 'minimal' 去掉 Mac 代码圆点。
+    // penx: {
+    //   readingMemory: true,
+    //   mediumZoom: true,
+    //   customScrollbar: true,
+    //   backToTop: true,
+    //   sidebarCollapse: true,
+    //   themeEnhance: true,
+    //   codeChrome: 'minimal',
+    // },
     logo,
     siteTitle: preview ? 'Penx · ' + version : site.title,
     nav,

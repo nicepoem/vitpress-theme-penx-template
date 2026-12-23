@@ -15,13 +15,15 @@ pnpm install
 pnpm docs:dev
 ```
 
-## 全站访问统计
+## 访问统计（可选）
 
-博客侧栏展示累计访问量（PV）和独立访客（UV）。每次加载或切换文档计一次 PV。UV 按浏览器的第一方 Cookie 去重，标记有效期为最近访问后一年。清除 Cookie、换设备或禁用 Cookie 会导致重复计数。统计仅覆盖运行了页面脚本的访问，未过滤自动化流量。
+**默认纯静态**：模板 `blog.ts` 中 `trafficUrl` 为空，侧栏不请求计数、不显示 PV/UV。只上传构建产物即可部署。
 
-- `pnpm docs:dev` 使用内存计数，开发服务重启后清零。纯静态预览 `pnpm docs:preview` 不提供统计接口，数据不可用时显示「—」。
-- 正式部署时，在模板根目录运行 `pnpm traffic` 并保持单实例常驻。默认监听本机 8787 端口，可用 `PENX_TRAFFIC_PORT` 修改。默认数据文件为 `traffic.local`，建议通过 `PENX_TRAFFIC_FILE` 指向发布目录外可写的持久化文件，确保更新站点时不会清空计数。
-- 将同域名下的 `/api/penx-traffic` 转发给该服务，保留 Cookie 和请求头，关闭缓存。仅上传静态文件无法跨访客累计访问量。Nginx 配置示例如下。
+需要累计访问量时，在 `.vitepress/config/blog.ts` 设置 `trafficUrl: '/api/penx-traffic'`，并运行 Node sidecar：
+
+- `pnpm docs:dev` 使用内存计数，开发服务重启后清零。纯静态预览 `pnpm docs:preview` 不提供统计接口。
+- 正式部署时运行 `pnpm traffic` 并保持单实例常驻。默认监听本机 8787，可用 `PENX_TRAFFIC_PORT` / `PENX_TRAFFIC_FILE` / `PENX_TRAFFIC_PATH` 调整。将计数文件放在发布目录外。
+- 同域反代 `/api/penx-traffic`，保留 Cookie，关闭缓存。仅上传静态文件无法跨访客累计。
 
 ```nginx
 location = /api/penx-traffic {
@@ -30,9 +32,9 @@ location = /api/penx-traffic {
 }
 ```
 
-在 `.vitepress/config/blog.ts` 中将 `trafficUrl` 设为空字符串即可停用计数和隐藏两行数据。替换服务时，接口应接受带 `X-Penx-Visit: 1` 的同源 POST，计数后返回形如 `{"pv":123,"uv":45}` 的 JSON。
+接口应接受带 `X-Penx-Visit: 1` 的同源 POST，返回形如 `{"pv":123,"uv":45}` 的 JSON。UV 按第一方 Cookie 去重（约一年）。
 
-博客组件、数据索引、默认插画和统计服务均由主题包提供。修改 `.vitepress/config/blog.ts` 即可配置首页。分类、标签和归档页调用 `PenxPosts` 组件，不需要复制加载器。
+博客组件、数据索引与默认插画由主题包提供。修改 `.vitepress/config/blog.ts` 即可配置首页；分类、标签和归档页使用 `PenxPosts`，无需复制加载器。
 
 ## 目录结构
 
@@ -73,7 +75,7 @@ pnpm traffic       # 独立启动正式统计服务
 
 ## 性能与功能开关
 
-在[站点配置](./.vitepress/config.ts)的 `themeConfig.penx` 下调整图片预览、滚动条、返回顶部、侧栏折叠和主题增强。启用图片预览后，只有正文包含可预览图片的页面才会加载预览脚本。
+在 [`.vitepress/config.ts`](./.vitepress/config.ts) 的 `themeConfig.penx` 下可关闭阅读记忆、图片预览、滚动条、返回顶部、侧栏折叠和主题增强；企业文档可设 `codeChrome: 'minimal'`（文件中有注释示例）。首页特性图标样式来自主题包 `home-icons.css`，SVG 仍放在 `docs/public/icons/home/`。
 
 新增或删除文章后，请同步更新首页按钮、导航和正文链接。`pnpm docs:build` 会检查 Markdown 死链。
 
@@ -82,7 +84,7 @@ pnpm traffic       # 独立启动正式统计服务
 模板通过 [npm](https://www.npmjs.com/package/vitepress-theme-penx) 安装 Penx。其他项目可安装相同版本组合。
 
 ```bash
-pnpm add -D -E vitepress-theme-penx@0.5.0-alpha.3 vitepress@2.0.0-alpha.21 vue@3.5.47
+pnpm add -D -E vitepress-theme-penx@0.5.1 vitepress@2.0.0-alpha.21 vue@3.5.47
 ```
 
 升级前请核对[主题兼容矩阵](https://github.com/nicepoem/vitepress-theme-penx#兼容矩阵)。
@@ -97,7 +99,7 @@ MIT
 
 ## 本地联调主题开发版
 
-默认安装使用 npm 锁定版本。在本机的 .vitepress/penx.local 中写入主题源码目录（相对 .vitepress 的路径，例如 `../../vitepress-theme-penx`），在主题目录安装依赖后运行模板的 `pnpm docs:dev`。顶栏显示本地主题版本，首页“体验自动侧栏”可查看排序演示。这个本地路径文件由 Git 忽略。
+默认安装使用 npm 锁定版本。在本机的 .vitepress/penx.local 中写入主题源码目录（相对 .vitepress 的路径，例如 `../../vitepress-theme-penx`），在主题目录安装依赖后运行模板的 `pnpm docs:dev`。顶栏显示本地主题版本。这个本地路径文件由 Git 忽略。
 
 联调时，组件和样式从主题 src 加载。修改已有的 config 下 TypeScript 文件或 package.json 会触发重新构建并重启服务。新增配置文件或安装新依赖后请重新启动预览。每次开发主题功能都在模板中同步更新对应示例，验证页面效果和生产构建。
 
