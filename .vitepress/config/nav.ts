@@ -39,15 +39,14 @@ export const nav: DefaultTheme.NavItem[] = [
       { text: '贡献与发布', link: '/develop/contribute' },
     ],
   },
-  { text: '文章归档', link: '/page/archive' },
   {
     text: '页面',
     items: [
+      { text: '归档', link: '/page/archive' },
       { text: '时间轴', link: '/page/timeline' },
       { text: '标签', link: '/page/tags' },
       { text: '分类', link: '/page/categories' },
       { text: '友链', link: '/page/friends' },
-      { text: '关于', link: '/page/about' },
     ],
   },
   {

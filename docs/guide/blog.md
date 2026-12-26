@@ -15,7 +15,6 @@ description: 启用博客首页、轮播、归档与文章字段约定。
 // .vitepress/config/blog.ts（本模板拆分写法）
 export const blog = {
   defaultHome: 'blog', // 或 'docs'；访客切换写入 localStorage 并优先
-  defaultView: 'covers', // 'covers' | 'list'
   profileBio: '一句话介绍',
   links: {
     about: '/page/about',
@@ -24,6 +23,8 @@ export const blog = {
   },
 }
 ```
+
+文章列表为左图右文单列：封面 / 标题 / 摘要 / 分类·作者·相对时间。
 
 - 默认仍是文档首页；设 `defaultHome: 'blog'` 让 SSR / 首访直接显示博客
 - 顶栏主题增强面板可在文档首页与博客首页间切换
@@ -60,18 +61,19 @@ sideArticles: ['/examples/markdown', '/examples/markdown-full'],
 - `popular`：按浏览量；无统计时回退 frontmatter `views` 或手动选文
 - `sideArticles` 最多两篇，自动跳过与轮播重复的路径
 
-## 封面与插画
+## 封面
 
-优先级：`penxBlog.covers[path]` → frontmatter `cover` → 内置场景插画（`scenes`）。
+优先级：`penxBlog.covers[path]` → frontmatter `cover` → **正文第一张图** → 主题默认占位图。
 
 ```ts
-scenes: {
-  '/posts/spring-mountain': 'mountain', // 'train' | 'mountain' | 'beacon'
-},
 covers: {
   // '/posts/xxx': '/images/cover.webp',
 },
+// 可选：替换默认占位图
+// coverPlaceholder: '/images/empty-cover.svg',
 ```
+
+正文图支持 Markdown `![](url)` 与 HTML `<img src>`（代码块内图片会忽略）。
 
 ## 侧栏装饰（可选）
 

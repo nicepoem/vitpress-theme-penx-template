@@ -14,11 +14,14 @@ description: themeConfig.penxBlog 全字段参考。
 | 字段 | 类型 | 默认 / 说明 |
 | --- | --- | --- |
 | `defaultHome` | `'blog' \| 'docs'` | `'docs'`；无本地偏好时的首页 |
-| `defaultView` | `'covers' \| 'list'` | 博客流视图 |
+| `defaultView` | — | 已废弃，首页仅左图右文列表 |
 | `profileBio` | `string` | 侧栏简介 |
 | `profileAvatar` | `'default' \| 'none' \| string` | 头像；默认内置插画 |
 | `showSiteInfo` | `boolean` | `false`；运行天数等 |
 | `showCalendar` | `boolean` | `false` |
+| `showHotTags` | `boolean` | `false`；按引用次数展示热门标签 |
+| `hotTagsLimit` | `number` | 默认 `12` |
+| `postsPerPage` | `number` | 首页列表每页条数，默认 `10`；`0` 关闭分页 |
 | `trafficUrl` | `string` | 同源统计接口；空则不请求 |
 | `include` | `string[]` | 将 `archive: false` 的路径仅加入博客首页 |
 | `categories` | `Record<string, string>` | 按路径覆盖**博客首页**分类 |
@@ -27,6 +30,7 @@ description: themeConfig.penxBlog 全字段参考。
 | `sideArticles` | `string[]` | 右侧精选（最多 2，去重轮播） |
 | `scenes` | `Record<path, 'train'\|'mountain'\|'beacon'>` | 无封面时的插画场景 |
 | `covers` | `Record<path, string>` | 封面覆盖 |
+| `coverPlaceholder` | `string` | 无封面且正文无图时的占位图；默认主题内置图 |
 | `rss` | `boolean \| object` | 需 hostname |
 | `jsonLd` | `boolean` | 默认 true（有 hostname 且启用博客时） |
 

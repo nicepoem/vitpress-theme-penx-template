@@ -2,25 +2,28 @@
 title: 时间轴
 author: nicepoem
 date: 2026-03-16
-description: "使用 timeline 容器书写垂直时间轴，适合版本日志与项目演进。"
-categories: [页面]
-tags: [页面, Markdown]
-icon: solar:calendar-bold-duotone
-badge: 今日更新
+description: "Penx 演进时间轴：版本节点与功能落地。"
 archive: false
+layout: page
 sidebar: false
 aside: false
+pageClass: penx-timeline-page
 ---
 
-# 时间轴
-
-使用 `::: timeline 时间标题` 书写垂直时间轴，中间可写任意 Markdown。
-
-## Penx / VitePress 演进
+<div class="penx-timeline-hero">
+  <h1 class="penx-timeline-hero__title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+    时间轴
+  </h1>
+  <p class="penx-timeline-hero__desc">按时间记下 Penx 的关键落地：从起步脚手架，到阅读体验、博客与站点页面。</p>
+</div>
 
 ::: timeline 2026-03-16
 - 接入 **时间轴** Markdown 语法（`::: timeline`）
-- 新增独立导航「页面」，本页为功能演示之一
+- 新增独立导航「页面」，本页作为功能演示之一
 :::
 
 ::: timeline 2026-03-15
@@ -40,19 +43,3 @@ aside: false
 - 基于 VitePress 默认主题扩展为 **Penx**
 - 自动侧栏与中文界面
 :::
-
-## 写法
-
-````md
-::: timeline 2026-03-16
-- 事件一
-- 事件二，支持 **加粗**、[链接](/examples/markdown)
-:::
-
-::: timeline 更早
-任意 Markdown 内容
-:::
-````
-
-> [!TIP]
-> 时间标题写在 `timeline` 后面；多条 `::: timeline` 会按书写顺序排成一条轴。

@@ -17,7 +17,7 @@ description: 单页 frontmatter 字段速查。
 | `date` | 创建日期（博客排序、JSON-LD） |
 | `tags` | 标签数组或字符串 |
 | `categories` | 分类 |
-| `cover` | 封面图（博客与 og:image） |
+| `cover` | 封面图（博客与 og:image）；未写时用正文首图，再无则占位图 |
 | `keywords` | 搜索同义词 |
 | `draft` | `true` 排除列表，默认不构建 |
 | `search` | `false` 退出本地搜索 |

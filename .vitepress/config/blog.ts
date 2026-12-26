@@ -13,11 +13,13 @@ export const blog: PenxBlogOptions = {
     '/examples/sorting/01.links': '文档指南',
     '/examples/sorting/01.notes': '文档指南',
   },
-  defaultView: 'covers', // 已保存的访客选择优先
   profileBio: '记录写作、代码与日常。',
-  // 演示站显式开启侧栏装饰；企业站可省略（主题默认关闭日历与站点信息）。
+  // 演示站显式开启侧栏装饰；企业站可省略（主题默认关闭日历、站点信息与热门标签）。
   showCalendar: true,
   showSiteInfo: true, // 上线日期沿用 footer.ts 的 startDate
+  showHotTags: true,
+  // hotTagsLimit: 12,
+  // postsPerPage: 10, // 首页文章分页；0 关闭
   // profileAvatar: 'none', // 或 '/avatar.png'；默认内置插画
   // 纯静态部署请保持空字符串，侧栏不请求计数。需要 PV/UV 时再改为 '/api/penx-traffic' 并运行 pnpm traffic。
   trafficUrl: '',
