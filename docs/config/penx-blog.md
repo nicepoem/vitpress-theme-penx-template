@@ -14,7 +14,6 @@ description: themeConfig.penxBlog 全字段参考。
 | 字段 | 类型 | 默认 / 说明 |
 | --- | --- | --- |
 | `defaultHome` | `'blog' \| 'docs'` | `'docs'`；无本地偏好时的首页 |
-| `defaultView` | — | 已废弃，首页仅左图右文列表 |
 | `profileBio` | `string` | 侧栏简介 |
 | `profileAvatar` | `'default' \| 'none' \| string` | 头像；默认内置插画 |
 | `showSiteInfo` | `boolean` | `false`；运行天数等 |
@@ -26,6 +25,7 @@ description: themeConfig.penxBlog 全字段参考。
 | `include` | `string[]` | 将 `archive: false` 的路径仅加入博客首页 |
 | `categories` | `Record<string, string>` | 按路径覆盖**博客首页**分类 |
 | `links` | `{ about?, tags?, categories? }` | 侧栏快捷链接 |
+| `showCarousel` | `boolean` | `true`；关闭后隐藏左侧轮播与右侧精选整块 |
 | `carousel` | 见下 | 轮播 |
 | `sideArticles` | `string[]` | 右侧精选（最多 2，去重轮播） |
 | `scenes` | `Record<path, 'train'\|'mountain'\|'beacon'>` | 无封面时的插画场景 |

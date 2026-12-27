@@ -30,6 +30,16 @@ export const blog = {
 - 顶栏主题增强面板可在文档首页与博客首页间切换
 - 站点已自定义 `blog-home` 插槽时，插槽优先于内置首页
 
+## 新建博文脚手架
+
+在 `docs/posts/` 新建 Markdown 后输入 `penxpost`（Cursor / VS Code 代码片段）即可插入 frontmatter：`date` 为当天，并带上 `categories` / `tags` / `description` / `sidebar: false`，用 Tab 依次填写。也可复制 `docs/posts/_template.md` 另存为新文件（模板带 `draft: true`，不会进列表或构建）。
+
+可省略字段的主题回退：
+
+- `description`：未写时截取正文首段
+- `cover`：未写时用正文第一张图，再无则占位图
+- `date` / `categories` / `tags`：未写则列表不显示对应信息（不会自动 invent）
+
 ## 文章如何进入列表
 
 主题读取 Markdown 的 `date`、`categories`、`tags`、`cover`、`description`、`author`。
@@ -47,6 +57,7 @@ export const blog = {
 ## 轮播与侧栏精选
 
 ```ts
+showCarousel: true, // false 关闭整块精选区（轮播 + 右侧精选）
 carousel: {
   mode: 'manual', // 或 'popular'
   interval: 5000,
@@ -57,6 +68,7 @@ carousel: {
 sideArticles: ['/examples/markdown', '/examples/markdown-full'],
 ```
 
+- `showCarousel: false`：不展示轮播与右侧精选
 - `manual`：按 `articles` 顺序
 - `popular`：按浏览量；无统计时回退 frontmatter `views` 或手动选文
 - `sideArticles` 最多两篇，自动跳过与轮播重复的路径

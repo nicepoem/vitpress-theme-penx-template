@@ -55,7 +55,7 @@ export default definePenxConfig({
     //   codeChrome: 'minimal',
     // },
     logo,
-    siteTitle: preview ? 'Penx · ' + version : site.title,
+    siteTitle: preview ? 'Vitepress Theme Penx · ' + version : site.title,
     nav,
     // sidebar 由 Penx 按目录生成
     socialLinks,

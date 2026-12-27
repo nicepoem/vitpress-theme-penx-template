@@ -18,7 +18,6 @@ pageClass: penx-timeline-page
     </svg>
     时间轴
   </h1>
-  <p class="penx-timeline-hero__desc">按时间记下 Penx 的关键落地：从起步脚手架，到阅读体验、博客与站点页面。</p>
 </div>
 
 ::: timeline 2026-03-16

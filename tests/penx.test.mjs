@@ -117,9 +117,10 @@ const items = Array.from({ length: 25 }, (_, index) => ({
     assert.match(home, /penx-site-footer__runtime/)
     assert.doesNotMatch(home, /本站已运行|DraftMarker|ExcludedMarker/)
     assert.equal(home.includes('penx-scrollbars'), customScrollbar)
-    assert.equal(home.match(/class="penx-archive__card"/g)?.length, 2)
+    // 首页挂载 archive + tags 各一份 ArticleFeed（左图右文 .row）
+    assert.equal(home.match(/class="row"/g)?.length, 4)
     const path = base + 'article' + suffix
-    const cards = [...home.matchAll(/<a [^>]*class="(?:penx-archive__card|card)"[^>]*>/g)]
+    const cards = [...home.matchAll(/<a [^>]*class="row"[^>]*>/g)]
     for (const name of ['article', 'other'])
       assert.equal(cards.filter(([tag]) => tag.includes('href="' + base + name + suffix + '"')).length, 2)
     assert.ok(home.split('penx-site-footer__message')[1].includes(`href="${path}"`))
@@ -136,9 +137,9 @@ const items = Array.from({ length: 25 }, (_, index) => ({
     assert.match(read('count.html'), />3 分钟</)
     const many = read('many.html')
     assert.equal(many.match(/class="penx-archive__card"/g)?.length, 24)
-    assert.match(many, /penx-archive__pager/)
+    assert.match(many, /penx-pager/)
     assert.doesNotMatch(many, /penx-archive__search/)
-    assert.doesNotMatch(home, /penx-archive__pager|penx-archive__search/)
+    assert.doesNotMatch(home, /penx-pager|penx-archive__search/)
     assert.equal(article.match(/<input type="checkbox"/g)?.length, 4)
     assert.match(article, /<mark>高亮<\/mark>/)
     assert.match(article, /<strong class="custom">自定义<\/strong>/)

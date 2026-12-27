@@ -69,14 +69,14 @@ pageClass: penx-archive-page
 
 ## 博客文章示例
 
+在空 Markdown 中输入 `penxpost` 可插入带当天日期的脚手架（见仓库 `.vscode/penx.code-snippets`）。`description`、`cover` 可省略，主题会分别回退到正文摘要与首图。
+
 ```yaml
 ---
-title: 春山记
-author: nicepoem
 date: 2026-03-15
 categories: [随笔]
 tags: [旅行, 摄影]
-cover: /images/mountain.webp
 description: 短摘要。
+sidebar: false
 ---
 ```

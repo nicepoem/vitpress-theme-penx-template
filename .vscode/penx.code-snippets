@@ -1,0 +1,20 @@
+{
+  "Penx 博客文章": {
+    "prefix": "penxpost",
+    "scope": "markdown",
+    "description": "插入 Penx 博文 frontmatter（日期为当天）",
+    "body": [
+      "---",
+      "date: ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
+      "categories: [$1]",
+      "tags: [$2]",
+      "description: $3",
+      "sidebar: false",
+      "---",
+      "",
+      "# $4",
+      "",
+      "$0"
+    ]
+  }
+}

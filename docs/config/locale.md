@@ -30,8 +30,8 @@ themeConfig: {
     },
     blog: {
       latestArticles: '最新文章',
-      coversView: '封面',
-      listView: '列表',
+      pagerGoto: '前往',
+      pagerTotal: '共 {n} 条',
       // …
     },
     archive: { title: '归档', all: '全部' },
